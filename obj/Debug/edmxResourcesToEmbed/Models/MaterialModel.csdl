@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="tb_Categories">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="tb_Materials" Relationship="Self.FK_Materials_Categories" FromRole="tb_Categories" ToRole="tb_Materials" />
+  </EntityType>
+  <EntityType Name="tb_Materials">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="Quantity" Type="Int32" Nullable="false" />
+    <Property Name="Unit" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CategoryId" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="tb_Categories" Relationship="Self.FK_Materials_Categories" FromRole="tb_Materials" ToRole="tb_Categories" />
+  </EntityType>
+  <Association Name="FK_Materials_Categories">
+    <End Role="tb_Categories" Type="Self.tb_Categories" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="tb_Materials" Type="Self.tb_Materials" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tb_Categories">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="tb_Materials">
+        <PropertyRef Name="CategoryId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="MaterialManagementEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="tb_Categories" EntityType="Self.tb_Categories" />
+    <EntitySet Name="tb_Materials" EntityType="Self.tb_Materials" />
+    <AssociationSet Name="FK_Materials_Categories" Association="Self.FK_Materials_Categories">
+      <End Role="tb_Categories" EntitySet="tb_Categories" />
+      <End Role="tb_Materials" EntitySet="tb_Materials" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

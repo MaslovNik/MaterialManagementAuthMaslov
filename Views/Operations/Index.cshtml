@@ -1,0 +1,54 @@
+﻿@model IEnumerable<MaterialManagementAuth.Models.Operation>
+
+@{
+    ViewBag.Title = "Журнал операций";
+}
+
+<h2>Журнал операций</h2>
+
+<p>
+    @Html.ActionLink("Новая операция", "Create", null, new { @class = "btn btn-success", style = "background-color: rgb(255, 85, 51); border: none; color: white;" })
+    @Html.ActionLink("Отчёт за период", "Report", null, new { @class = "btn btn-info", style = "background-color: rgb(255, 85, 51); border: none; color: white; margin-left: 10px;" })
+</p>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr>
+            <th style="color: rgb(255, 85, 51);">Тип</th>
+            <th style="color: rgb(255, 85, 51);">Материал</th>
+            <th style="color: rgb(255, 85, 51);">Количество</th>
+            <th style="color: rgb(255, 85, 51);">Дата</th>
+            <th style="color: rgb(255, 85, 51);">Пользователь</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="color: white;">@item.Type</td>
+                <td style="color: white;">
+                    @if (ViewBag.MaterialNames != null && ViewBag.MaterialNames.ContainsKey(item.MaterialId))
+                    {
+                        @ViewBag.MaterialNames[item.MaterialId]
+                    }
+                    else
+                    {
+                        @item.MaterialId
+                    }
+                </td>
+                <td style="color: white;">@item.Quantity</td>
+                <td style="color: white;">@item.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                <td style="color: white;">
+                    @if (ViewBag.UserNames != null && ViewBag.UserNames.ContainsKey(item.UserId))
+                    {
+                        @ViewBag.UserNames[item.UserId]
+                    }
+                    else
+                    {
+                        @item.UserId
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

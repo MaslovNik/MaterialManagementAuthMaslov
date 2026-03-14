@@ -1,0 +1,43 @@
+﻿@using MaterialManagementAuth.Models
+@{
+    ViewBag.Title = "Результат";
+}
+
+<h2>@ViewBag.Type</h2>
+<p><strong>Время выполнения:</strong> @ViewBag.Time мс</p>
+
+@if (ViewBag.Stats != null)
+{
+    var stats = ViewBag.Stats as StatsViewModel;
+
+    <h3>Общая информация</h3>
+    <ul>
+        <li>Всего материалов: @stats.TotalCount</li>
+        <li>Общая стоимость: @stats.TotalSum руб.</li>
+        <li>Средняя цена: @stats.AveragePrice руб.</li>
+        <li>Минимальное количество: @stats.MinQuantity</li>
+        <li>Максимальное количество: @stats.MaxQuantity</li>
+    </ul>
+
+    <h3>По категориям</h3>
+    <table class="table">
+        <tr>
+            <th>Категория</th>
+            <th>Количество материалов</th>
+            <th>Общая стоимость</th>
+        </tr>
+        @foreach (var cat in stats.Categories)
+        {
+            <tr>
+                <td>@cat.CategoryId</td>
+                <td>@cat.Count</td>
+                <td>@cat.TotalSum руб.</td>
+            </tr>
+        }
+    </table>
+}
+
+<p>
+    @Html.ActionLink("Последовательно", "Sequential", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Параллельно", "Parallel", null, new { @class = "btn btn-success" })
+</p>

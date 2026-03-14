@@ -1,0 +1,51 @@
+﻿@model MaterialManagementAuth.Models.Operation
+
+@{
+    ViewBag.Title = "Новая операция";
+}
+
+<h2>Новая операция</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Type, "Тип операции", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Type,
+                    new SelectList(new[] { "Приход", "Отгрузка" }),
+                    "Выберите тип",
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Type, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MaterialId, "Материал", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("MaterialId", null, "Выберите материал", htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.MaterialId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Quantity, "Количество", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Quantity, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10" style="margin-top: 20px;">
+                <input type="submit" value="Сохранить" class="btn btn-primary" style="background-color: rgb(255, 85, 51); border: none;" />
+                @Html.ActionLink("Назад", "Index", null, new { @class = "btn", style = "background-color: transparent; color: rgb(255, 85, 51); border: 1px solid rgb(255, 85, 51); margin-left: 10px;" })
+            </div>
+        </div>
+    </div>
+}

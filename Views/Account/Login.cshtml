@@ -1,0 +1,54 @@
+﻿@model MaterialManagementAuth.Models.LoginViewModel
+@{
+    ViewBag.Title = "Выполнить вход";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row">
+    <div class="col-md-12">
+        <section id="loginForm">
+            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                <h4>Используйте локальную учетную запись для входа.</h4>
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group" style="margin-bottom: 20px;">
+                    @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label" })
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
+                    <div class="col-md-10">
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div class="col-md-offset-2 col-md-10">
+                        <div class="checkbox">
+                            @Html.CheckBoxFor(m => m.RememberMe)
+                            @Html.LabelFor(m => m.RememberMe)
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <div class="col-md-offset-2 col-md-10">
+                        @Html.ActionLink("Назад", "Index", "Home", null, new { @class = "btn btn-default", style = "color: black; background-color: #f8f9fa; border: 1px solid #000000; margin-right: 10px;" })
+                        <input type="submit" value="Выполнить вход" class="btn btn-success" style="color: white; border: 1px solid #2e7d32;" />
+                    </div>
+                </div>
+                <p style="margin-top: 20px;">
+                    @Html.ActionLink("Забыли пароль?", "ForgotPassword")
+                </p>
+            }
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,72 @@
+﻿@model MaterialManagementAuth.Models.tb_Materials
+
+@{
+    ViewBag.Title = "Удаление материала";
+}
+
+<h2>Удаление материала</h2>
+
+<h3>Вы уверены, что хотите удалить этот материал?</h3>
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Название
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+
+        <dt>
+            Описание
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            Количество
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Quantity)
+        </dd>
+
+        <dt>
+            Единица измерения
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Unit)
+        </dd>
+
+        <dt>
+            Цена
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Price) руб.
+        </dd>
+
+        <dt>
+            Категория
+        </dt>
+        <dd>
+            @if (Model.tb_Categories != null)
+            {
+                @Html.DisplayFor(model => model.tb_Categories.Name)
+            }
+            else
+            {
+                <text>Без категории</text>
+            }
+        </dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color" style="margin-top: 20px;">
+            @Html.ActionLink("Назад", "Index", null, new { @class = "btn btn-default", style = "color: black; background-color: #f8f9fa; margin-right: 10px;" })
+            <input type="submit" value="Удалить" class="btn btn-danger" style="color: white;" />
+        </div>
+    }
+</div>

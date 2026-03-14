@@ -1,0 +1,62 @@
+﻿@{
+    ViewBag.Title = "Главная";
+}
+
+<div class="jumbotron" style="background-color: rgb(30, 32, 39); padding: 40px; border-radius: 10px; border: 1px solid rgb(255, 85, 51);">
+    <h1>Мой Комфорт</h1>
+    <p class="lead" style="color: white;">Система управления материалами на оптовой базе</p>
+    <hr class="my-4" style="border-color: rgb(255, 85, 51);" />
+    <p style="color: white;">Добро пожаловать в систему учета строительных материалов. Здесь вы можете управлять складскими запасами, категориями и отслеживать движение товаров.</p>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <p style="color: white;">Вы вошли как <strong style="color: rgb(255, 85, 51);">@User.Identity.Name</strong></p>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            @Html.ActionLink("Перейти к материалам", "Index", "Material", null, new { @class = "btn", style = "background-color: rgb(255, 85, 51); color: white; border: none;" })
+
+            @if (User.IsInRole("admin") || User.IsInRole("wholesaler"))
+            {
+                @Html.ActionLink("Журнал операций", "Index", "Operations", null, new { @class = "btn", style = "background-color: transparent; color: white; border: 1px solid rgb(255, 85, 51);" })
+            }
+        </div>
+    }
+    else
+    {
+        @Html.ActionLink("Войти", "Login", "Account", null, new { @class = "btn", style = "background-color: rgb(255, 85, 51); color: white; border: none;" })
+    }
+</div>
+
+<div class="row" style="margin-top: 30px;">
+    <div class="col-md-4">
+        <h2>Управление материалами</h2>
+        <p style="color: white;">
+            Добавляйте, редактируйте и отслеживайте информацию о строительных материалах, их количестве и ценах.
+        </p>
+        @Html.ActionLink("Подробнее", "Index", "Material", null, new { @class = "btn", style = "background-color: transparent; color: white; border: 1px solid rgb(255, 85, 51);" })
+    </div>
+    <div class="col-md-4">
+        <h2>Категоризация</h2>
+        <p style="color: white;">
+            Организуйте материалы по категориям для удобного поиска и фильтрации.
+        </p>
+        @if (User.IsInRole("admin"))
+        {
+            @Html.ActionLink("Управлять категориями", "Index", "Categories", null, new { @class = "btn", style = "background-color: transparent; color: white; border: 1px solid rgb(255, 85, 51);" })
+        }
+        else
+        {
+            <button class="btn" style="background-color: transparent; color: #aaa; border: 1px solid #aaa;" disabled>Доступно только администратору</button>
+        }
+    </div>
+    <div class="col-md-4">
+        <h2>Безопасность</h2>
+        <p style="color: white;">
+            Система защищена авторизацией с разграничением прав доступа для администраторов и пользователей.
+        </p>
+        @if (User.IsInRole("admin"))
+        {
+            @Html.ActionLink("Управлять пользователями", "Users", "Admin", null, new { @class = "btn", style = "background-color: transparent; color: white; border: 1px solid rgb(255, 85, 51);" })
+        }
+    </div>
+</div>

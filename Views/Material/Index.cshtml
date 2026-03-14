@@ -1,0 +1,90 @@
+﻿@model IEnumerable<MaterialManagementAuth.Models.tb_Materials>
+
+@{
+    ViewBag.Title = "Список материалов";
+}
+
+<h2>Список материалов</h2>
+
+<!-- Блок категорий материалов -->
+<div style="background-color: rgb(38, 42, 47); padding: 15px; margin-bottom: 20px; border-radius: 5px; border: 1px solid rgb(255, 85, 51);">
+    <h3 style="color: rgb(255, 85, 51);">Категории материалов:</h3>
+    <ul id="categories" style="list-style-type: none; padding: 0;">
+        <li style="display: inline-block; margin-right: 10px;">
+            <div>
+                @Html.ActionLink("Все материалы", "Index", new { categoryId = 0 }, new { @class = "btn btn-info btn-sm", style = "color: white; background-color: rgb(255, 85, 51); border: none;" })
+            </div>
+        </li>
+        @foreach (var category in (IEnumerable<MaterialManagementAuth.Models.tb_Categories>)ViewData["categories"])
+        {
+            <li style="display: inline-block; margin-right: 10px;">
+                <div>
+                    @Html.ActionLink(category.Name, "Index", new { categoryId = category.Id }, new { @class = "btn btn-outline-info btn-sm", style = "color: rgb(255, 85, 51); border-color: rgb(255, 85, 51);" })
+                </div>
+            </li>
+        }
+    </ul>
+</div>
+
+@if (User.IsInRole("admin") || User.IsInRole("wholesaler"))
+{
+    <p>
+        @Html.ActionLink("Добавить материал", "Create", null, new { @class = "btn btn-success", style = "color: white; background-color: rgb(255, 85, 51); border: none;" })
+        @Html.ActionLink("Управлять категориями", "Index", "Categories", null, new { @class = "btn btn-primary", style = "color: white; background-color: rgb(255, 85, 51); border: none; margin-left: 10px;" })
+
+        @Html.ActionLink("Статистика (последовательно/параллельно)", "Index", "Stats", null, new { @class = "btn btn-info", style = "color: white; background-color: rgb(255, 85, 51); border: none; margin-left: 10px;" })
+    </p>
+}
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Количество</th>
+            <th>Единица</th>
+            <th>Цена</th>
+            <th>Категория</th>
+            <th style="width: 280px;">Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                <td>@Html.DisplayFor(modelItem => item.Unit)</td>
+                <td>@Html.DisplayFor(modelItem => item.Price) руб.</td>
+                <td>
+                    @if (item.tb_Categories != null)
+                    {
+                        @Html.DisplayFor(modelItem => item.tb_Categories.Name)
+                    }
+                    else
+                    {
+                        <text>Без категории</text>
+                    }
+                </td>
+                <td>
+                    <div style="display: flex; gap: 8px;">
+                        @Html.ActionLink("Детали", "Details", new { id = item.Id }, new { @class = "btn btn-warning", style = "color: white; background-color: rgb(255, 85, 51); border: none; flex: 1;" })
+
+                        @if (User.IsInRole("admin") || User.IsInRole("wholesaler"))
+                        {
+                            @Html.ActionLink("Редактировать", "Edit", new { id = item.Id }, new { @class = "btn btn-primary", style = "color: white; background-color: rgb(255, 85, 51); border: none; flex: 1;" })
+                        }
+
+                        @if (User.IsInRole("admin"))
+                        {
+                            @Html.ActionLink("Удалить", "Delete", new { id = item.Id }, new { @class = "btn btn-danger", style = "color: white; background-color: rgb(255, 85, 51); border: none; flex: 1;" })
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

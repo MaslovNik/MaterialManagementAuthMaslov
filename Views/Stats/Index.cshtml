@@ -1,0 +1,12 @@
+﻿@{
+    ViewBag.Title = "Статистика";
+}
+
+<h2>Статистика материалов</h2>
+
+<p>Выберите режим расчета:</p>
+
+<p>
+    @Html.ActionLink("Последовательно", "Sequential", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Параллельно", "Parallel", null, new { @class = "btn btn-success" })
+</p>

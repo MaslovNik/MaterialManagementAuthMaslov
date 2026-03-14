@@ -1,0 +1,69 @@
+﻿@model MaterialManagementAuth.Models.tb_Materials
+
+@{
+    ViewBag.Title = "Детали материала";
+}
+
+<h2>Детали материала</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Название
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+
+        <dt>
+            Описание
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            Количество
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Quantity)
+        </dd>
+
+        <dt>
+            Единица измерения
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Unit)
+        </dd>
+
+        <dt>
+            Цена
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Price) руб.
+        </dd>
+
+        <dt>
+            Категория
+        </dt>
+        <dd>
+            @if (Model.tb_Categories != null)
+            {
+                @Html.DisplayFor(model => model.tb_Categories.Name)
+            }
+            else
+            {
+                <text>Без категории</text>
+            }
+        </dd>
+    </dl>
+</div>
+
+<div class="form-group" style="margin-top: 20px;">
+    @Html.ActionLink("Назад", "Index", null, new { @class = "btn btn-default", style = "color: black; background-color: #f8f9fa; margin-right: 10px;" })
+    @if (User.IsInRole("Administrator"))
+    {
+        @Html.ActionLink("Редактировать", "Edit", new { id = Model.Id }, new { @class = "btn btn-success", style = "color: white;" })
+    }
+</div>

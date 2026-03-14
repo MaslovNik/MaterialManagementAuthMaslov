@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Мой Комфорт</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        /* Основные цвета */
+        body {
+            background-color: rgb(38, 42, 47);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Шапка */
+        .navbar {
+            background-color: rgb(30, 32, 39) !important;
+            border-bottom: 2px solid rgb(255, 85, 51);
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+            transition: color 0.3s;
+        }
+
+            .nav-link:hover {
+                color: rgb(255, 85, 51) !important;
+            }
+
+        /* Заголовки h1, h2, h3 */
+        h1, h2, h3 {
+            color: rgb(255, 85, 51);
+            font-weight: 600;
+        }
+
+        /* Кнопки */
+        .btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger {
+            background-color: rgb(255, 85, 51) !important;
+            border: none !important;
+            color: white !important;
+            transition: opacity 0.3s;
+        }
+
+            .btn-primary:hover, .btn-success:hover, .btn-info:hover, .btn-warning:hover, .btn-danger:hover {
+                opacity: 0.8;
+                background-color: rgb(255, 85, 51) !important;
+            }
+
+        /* Второстепенные кнопки (outline) */
+        .btn-outline-info {
+            color: rgb(255, 85, 51) !important;
+            border-color: rgb(255, 85, 51) !important;
+            background-color: transparent !important;
+        }
+
+            .btn-outline-info:hover {
+                background-color: rgb(255, 85, 51) !important;
+                color: white !important;
+            }
+
+        /* Таблицы */
+        .table {
+            background-color: transparent;
+            color: white;
+        }
+
+            .table thead {
+                background-color: rgb(30, 32, 39);
+                color: rgb(255, 85, 51);
+            }
+
+            .table tbody tr:hover {
+                background-color: rgb(50, 54, 60);
+            }
+
+        /* Карточки и блоки */
+        .card, .jumbotron, .panel, .well,
+        div[class*="panel"], div[class*="card"],
+        div[class*="jumbotron"] {
+            background-color: rgb(30, 32, 39) !important;
+            border: 1px solid rgb(255, 85, 51) !important;
+            color: white !important;
+        }
+
+        /* Убираем белые рамки у категорий на странице материалов */
+        #categories, #categories div, #categories ul, #categories li,
+        .category-block, .categories-container {
+            background-color: transparent !important;
+            border: none !important;
+        }
+
+        /* Стили для форм */
+        .form-control, input, select, textarea {
+            background-color: rgb(30, 32, 39) !important;
+            border: 1px solid rgb(255, 85, 51) !important;
+            color: white !important;
+        }
+
+            .form-control:focus, input:focus, select:focus, textarea:focus {
+                border-color: rgb(255, 85, 51) !important;
+                box-shadow: 0 0 5px rgba(255, 85, 51, 0.5) !important;
+                outline: none !important;
+            }
+
+        /* Выпадающие списки */
+        .dropdown-menu {
+            background-color: rgb(30, 32, 39) !important;
+            border: 1px solid rgb(255, 85, 51) !important;
+        }
+
+        .dropdown-item {
+            color: white !important;
+        }
+
+            .dropdown-item:hover {
+                background-color: rgb(255, 85, 51) !important;
+                color: white !important;
+            }
+
+        /* Панели и контейнеры */
+        .panel-default, .panel-body, .panel-heading {
+            background-color: rgb(38, 42, 47) !important;
+            border-color: rgb(255, 85, 51) !important;
+        }
+
+        /* Специально для блока технологий на странице информации */
+        .tech-block, .technology-block {
+            background-color: rgb(30, 32, 39) !important;
+            border: 1px solid rgb(255, 85, 51) !important;
+            color: white !important;
+        }
+
+        /* Для блока склада на странице контактов */
+        .warehouse-block, .support-block {
+            background-color: rgb(30, 32, 39) !important;
+            border: 1px solid rgb(255, 85, 51) !important;
+            color: white !important;
+        }
+
+        /* Футер */
+        footer {
+            color: #aaa;
+            border-top: 1px solid rgb(50, 54, 60);
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Ссылки */
+        a {
+            color: rgb(255, 85, 51);
+        }
+
+            a:hover {
+                color: white;
+            }
+
+        /* Убираем ограничение ширины контейнера */
+        .body-content {
+            width: 100%;
+            padding: 20px 30px;
+            box-sizing: border-box;
+        }
+
+        /* Специальный класс для оранжевых кнопок (если нужен) */
+        .btn-custom-orange {
+            background-color: rgb(255, 85, 51);
+            color: white;
+            border: none;
+        }
+
+            .btn-custom-orange:hover {
+                background-color: rgb(230, 65, 31);
+                color: white;
+            }
+
+        /* Дополнительные стили для удаления белых рамок */
+        hr {
+            border-color: rgb(50, 54, 60);
+        }
+
+        .container, .container-fluid {
+            background-color: transparent;
+        }
+
+        .alert, .alert-info {
+            background-color: rgb(30, 32, 39) !important;
+            border-color: rgb(255, 85, 51) !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container-fluid" style="padding: 0 30px;">
+            @Html.ActionLink("Мой Комфорт", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Переключить навигацию" ariaControls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Домашняя страница", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Информация", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Связаться", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Материалы", "Index", "Material", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    @if (User.IsInRole("admin") || User.IsInRole("wholesaler"))
+                    {
+                        <li>@Html.ActionLink("Операции", "Index", "Operations", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+
+                    @if (User.IsInRole("admin"))
+                    {
+                        <li>@Html.ActionLink("Пользователи", "Users", "Admin", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                </ul>
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+    </nav>
+
+    <div class="body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Мой Комфорт в ASP.NET</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
